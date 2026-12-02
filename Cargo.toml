@@ -53,7 +53,7 @@ csv = "1"
 directories = "6"
 hex = "0.4"
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "bmp", "webp"] }
-qrcode = { version = "0.14", default-features = false }
+qrcode = { version = "0.15", default-features = false }
 ab_glyph = "0.2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
@@ -64,11 +64,11 @@ tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
 tempfile = "3"
 # Content hashes and script-aware shaping for reproducible prepared labels.
 # Transport protocol generations are frozen separately in job manifests.
-sha2 = "0.11.1"
+sha2 = "0.11.3"
 unicode-bidi = "0.3.18"
 unicode-segmentation = "1.13.3"
 unicode-script = "0.5.8"
-harfrust = "0.15.0"
+harfrust = "0.16.2"
 
 # Optional transports (enable via features)
 btleplug = { version = "0.13.5", optional = true }

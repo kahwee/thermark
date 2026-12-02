@@ -273,6 +273,7 @@ impl LabelFont {
             let face = harfrust::ShaperFont::new(&self.shaping_font);
             let factor = px_height / (font.ascent_unscaled() - font.descent_unscaled());
             let bidi = unicode_bidi::BidiInfo::new(text, None);
+            let mut buffer = harfrust::Buffer::new();
             for para in &bidi.paragraphs {
                 let (levels, runs) = bidi.visual_runs(para, para.range.clone());
                 for run in runs {
@@ -300,7 +301,7 @@ impl LabelFont {
                         segments.reverse();
                     }
                     for segment in segments {
-                        let mut buffer = harfrust::Buffer::new();
+                        buffer.reset();
                         buffer.push_str(&text[segment]);
                         buffer.guess_segment_properties();
                         buffer.set_direction(if rtl {
@@ -309,7 +310,7 @@ impl LabelFont {
                             harfrust::Direction::LeftToRight
                         });
                         harfrust::shape(&face, &mut buffer, harfrust::ShapeOptions::default())
-                            .expect("new buffer with explicit direction");
+                            .expect("reset buffer with explicit direction");
                         for (info, pos) in buffer.glyph_infos().iter().zip(buffer.glyph_positions())
                         {
                             glyphs.push(
