@@ -67,8 +67,8 @@ Human-readable BLE, RFID and diagnostic fields escape terminal controls,
 newlines and directional formatting characters. Structured source data remains
 unchanged; JSON serialization provides its own escaping.
 
-The self-hosted runner image downloads rustup 1.28.2 from a release-specific URL,
+The self-hosted runner image downloads rustup 1.29.3 from a release-specific URL,
 checks repository-pinned SHA-256 digests for x86-64 and ARM64 before execution,
-and installs Rust 1.99.1 rather than a moving `stable` toolchain. Rebuilding and
+and installs Rust 1.100.1 rather than a moving `stable` toolchain. Rebuilding and
 rolling out the image is a separate maintainer action; changing the Dockerfile
 does not update an already-running runner.

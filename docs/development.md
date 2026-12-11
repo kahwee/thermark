@@ -1,7 +1,7 @@
 # Development
 
 Requires Rust 1.99+ and the [native prerequisites](installation.md). Rustup uses
-`rust-toolchain.toml`; CI runs the Python scripts with 3.15.2. Offline tests need
+`rust-toolchain.toml`; CI runs the Python scripts with 3.15.3. Offline tests need
 no printer.
 
 ## Build and check
@@ -88,7 +88,7 @@ results. Use the [hardware trial](hardware-trial.md) for physical measurements.
 ## Dependency security and caches
 
 ```sh
-cargo install cargo-audit --version 0.22.2 --locked
+cargo install cargo-audit --version 0.23.0 --locked
 cargo audit --deny unsound --deny yanked
 ```
 
