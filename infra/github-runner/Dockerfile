@@ -19,7 +19,7 @@ RUN set -eu; \
     curl --proto '=https' --tlsv1.2 -fLsS "https://static.rust-lang.org/rustup/archive/1.29.3/$target/rustup-init" -o /tmp/rustup-init; \
     printf '%s  /tmp/rustup-init\n' "$sha256" | sha256sum -c -; \
     chmod 700 /tmp/rustup-init; \
-    /tmp/rustup-init -y --profile minimal --default-toolchain 1.100.1 --component rustfmt,clippy; \
+    /tmp/rustup-init -y --profile minimal --default-toolchain 1.101.0 --component rustfmt,clippy; \
     rm /tmp/rustup-init
 WORKDIR /home/runner
 USER root
